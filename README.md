@@ -4,6 +4,17 @@ An ESP8266 classroom prototype that displays room conditions on an OLED screen a
 
 **Arduino C++ · ESP8266 · DHT11 · U8g2 · Firebase**
 
+## Device data flow
+
+```mermaid
+flowchart LR
+    S[Room sensors] --> E[ESP8266]
+    E --> D[OLED display]
+    E -->|PUT readings| F[(Firebase)]
+    F -->|Polled light state| E
+    E --> L[Light]
+```
+
 ## How data moves
 
 The [firmware](Smart_Home/Smart_Home.ino) reads temperature, humidity, distance, gas, and flame inputs. It uses distance to estimate occupancy.
